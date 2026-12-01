@@ -26,8 +26,7 @@ module.exports = function(grunt) {
 				/* Grunt tasks    */ 'grunt/*.js',
 			],
 			gruntPluginsSettings: [
-				'<%= jshint.options.jshintrc %>',
-				'<%= jscs.options.config %>',
+				'<%= eslint.options.overrideConfigFile %>',
 			],
 
 			// Compile:
