@@ -54,7 +54,7 @@ module.exports = {
 	'img': {
 		description: 'Image Tasks',
 		tasks: [
-			'imagemin',
+			'images',
 		],
 	},
 

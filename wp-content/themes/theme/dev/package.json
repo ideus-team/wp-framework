@@ -14,14 +14,15 @@
 		"grunt-contrib-clean": "2.0.1",
 		"grunt-contrib-concat": "2.1.0",
 		"grunt-contrib-copy": "1.0.0",
-		"grunt-contrib-imagemin": "4.0.0",
 		"grunt-contrib-watch": "1.1.0",
 		"grunt-eslint": "27.0.0",
 		"grunt-sass": "4.1.0",
 		"grunt-terser": "2.0.0",
 		"load-grunt-config": "4.0.1",
 		"postcss": "8.5.34",
-		"sass": "1.108.2"
+		"sass": "1.108.2",
+		"sharp": "0.35.6",
+		"svgo": "4.1.0"
 	},
 	"browserslist": [
 		"last 2 version",

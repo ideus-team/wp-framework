@@ -7,6 +7,7 @@ module.exports = function(grunt) {
 
 	require('load-grunt-config')(grunt, {
 		jitGrunt : {
+			customTasksDir: 'grunt/tasks',
 			staticMappings: {
 				postcss : '@lodder/grunt-postcss',
 			},
@@ -24,6 +25,7 @@ module.exports = function(grunt) {
 				/* Grunt config   */ 'Gruntfile.js',
 				/* Grunt modules  */ 'package.json',
 				/* Grunt tasks    */ 'grunt/*.js',
+				/* Custom tasks   */ 'grunt/tasks/*.js',
 			],
 			gruntPluginsSettings: [
 				'<%= eslint.options.overrideConfigFile %>',
