@@ -37,8 +37,7 @@ module.exports = {
 	'js': {
 		description: 'JS Tasks',
 		tasks: [
-			'jshint',
-			'jscs',
+			'eslint',
 			'concat',
 			'terser',
 		],
@@ -47,8 +46,7 @@ module.exports = {
 	'devjs': {
 		description: 'Development JS Tasks',
 		tasks: [
-			'jshint',
-			'jscs',
+			'eslint',
 			'concat',
 		],
 	},
@@ -56,7 +54,7 @@ module.exports = {
 	'img': {
 		description: 'Image Tasks',
 		tasks: [
-			'imagemin',
+			'images',
 		],
 	},
 

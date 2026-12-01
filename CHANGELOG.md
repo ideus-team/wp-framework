@@ -1,3 +1,16 @@
+### 2.33.0
+* Require Node.js 22 or later for the theme build (`engines` in package.json, enforced by `engine-strict` in .npmrc)
+* Replace JSHint and JSCS with ESLint:
+	* Config is in `dev/grunt/config/eslint.config.js`: `eslint:recommended`, `curly` and single quotes rules
+	* Undefined variables are now errors (`no-undef`): add the globals your scripts use to the config
+* Replace grunt-contrib-imagemin with a custom `images` task based on sharp and SVGO:
+	* Compress PNG losslessly and SVG with SVGO's default preset
+	* Compress JPEG with mozjpeg at quality 82 (lossy, previously lossless)
+	* Copy WebP and AVIF unchanged, and any image the optimizer can't make smaller
+	* Settings are in `dev/grunt/images.js`
+* Pin patched versions of vulnerable transitive dependencies via `overrides` in package.json
+* Update packages
+
 ### 2.32.2
 * Fix YouTube and Vimeo URL parsing in nc_determine_video_url():
 	* Find the YouTube video ID after `v=` anywhere in the query string, case-insensitively, and skip `embed/videoseries` playlists
