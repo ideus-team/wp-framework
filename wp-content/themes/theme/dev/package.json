@@ -24,6 +24,18 @@
 		"sharp": "0.35.6",
 		"svgo": "4.1.0"
 	},
+	"overrides": {
+		"globule": {
+			"minimatch": "3.1.5"
+		},
+		"load-grunt-config": {
+			"js-yaml": "4.3.2",
+			"lodash": "4.18.1"
+		}
+	},
+	"engines": {
+		"node": ">=22"
+	},
 	"browserslist": [
 		"last 2 version",
 		"not dead"
