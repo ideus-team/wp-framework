@@ -1,6 +1,6 @@
 {
 	"name": "ideus-html-framework",
-	"version": "2.32.2",
+	"version": "2.33.0",
 	"description": "Our HTML5 boilerplate",
 	"devDependencies": {
 		"@eslint/js": "10.0.1",
