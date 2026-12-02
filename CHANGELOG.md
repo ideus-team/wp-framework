@@ -2,7 +2,7 @@
 * Require Node.js 22 or later for the theme build (`engines` in package.json, enforced by `engine-strict` in .npmrc)
 * Replace JSHint and JSCS with ESLint:
 	* Config is in `dev/grunt/config/eslint.config.js`: `eslint:recommended`, `curly` and single quotes rules
-	* Undefined variables are now errors (`no-undef`): add the globals your scripts use to the config
+	* Undefined variables are now errors (`no-undef`): don't edit the config in projects, declare the globals your scripts use in a `/* global name */` comment at the top of the JS file, and mark functions called from outside (e.g. a Google Maps `callback=`) with `/* exported name */`
 * Replace grunt-contrib-imagemin with a custom `images` task based on sharp and SVGO:
 	* Compress PNG losslessly and SVG with SVGO's default preset
 	* Compress JPEG with mozjpeg at quality 82 (lossy, previously lossless)

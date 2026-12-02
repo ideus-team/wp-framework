@@ -7,6 +7,9 @@ module.exports = [
 		languageOptions: {
 			ecmaVersion: 2017,
 			sourceType: 'script',
+			// Only globals the framework itself provides. Keep this file as is in projects:
+			// declare project-specific globals in a `/* global name */` comment in the JS file that uses them,
+			// and mark functions called from outside (e.g. a Google Maps `callback=`) with `/* exported name */`.
 			globals: {
 				...globals.browser,
 				jQuery: 'readonly',
