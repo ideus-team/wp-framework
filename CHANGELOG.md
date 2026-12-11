@@ -1,3 +1,11 @@
+### 2.34.0
+* Deny direct access to theme PHP files:
+	* Return 403 for direct requests to PHP files in `wp-content/themes` via a rule in .htaccess
+	* Exit with 403 in the theme's index.php and functions.php when loaded outside WordPress, for servers that ignore .htaccess
+* Stop sending emails via WP Mail SMTP in the local config (`WPMS_ON` and `WPMS_DO_NOT_SEND` in wp-config.local.php)
+* Fix whitespace around the site name link in the footer copyright
+* Update packages
+
 ### 2.33.0
 * Require Node.js 22 or later for the theme build (`engines` in package.json, enforced by `engine-strict` in .npmrc)
 * Replace JSHint and JSCS with ESLint:
