@@ -6,6 +6,14 @@
  * @since 2.0.0
  */
 
+/**
+ * Exit if accessed directly (e.g. the theme folder URL).
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	http_response_code( 403 );
+	die( 'No script kiddies please!' );
+}
+
 get_header();
 ?>
 

@@ -1,8 +1,16 @@
+### 2.34.0
+* Deny direct access to theme PHP files:
+	* Return 403 for direct requests to PHP files in `wp-content/themes` via a rule in .htaccess
+	* Exit with 403 in the theme's index.php and functions.php when loaded outside WordPress, for servers that ignore .htaccess
+* Stop sending emails via WP Mail SMTP in the local config (`WPMS_ON` and `WPMS_DO_NOT_SEND` in wp-config.local.php)
+* Fix whitespace around the site name link in the footer copyright
+* Update packages
+
 ### 2.33.0
 * Require Node.js 22 or later for the theme build (`engines` in package.json, enforced by `engine-strict` in .npmrc)
 * Replace JSHint and JSCS with ESLint:
 	* Config is in `dev/grunt/config/eslint.config.js`: `eslint:recommended`, `curly` and single quotes rules
-	* Undefined variables are now errors (`no-undef`): add the globals your scripts use to the config
+	* Undefined variables are now errors (`no-undef`): don't edit the config in projects, declare the globals your scripts use in a `/* global name */` comment at the top of the JS file, and mark functions called from outside (e.g. a Google Maps `callback=`) with `/* exported name */`
 * Replace grunt-contrib-imagemin with a custom `images` task based on sharp and SVGO:
 	* Compress PNG losslessly and SVG with SVGO's default preset
 	* Compress JPEG with mozjpeg at quality 82 (lossy, previously lossless)

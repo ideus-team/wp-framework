@@ -10,6 +10,7 @@
  * Exit if accessed directly.
  */
 if ( ! defined( 'ABSPATH' ) ) {
+	http_response_code( 403 );
 	die( 'No script kiddies please!' );
 }
 

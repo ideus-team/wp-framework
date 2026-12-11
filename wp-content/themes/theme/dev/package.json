@@ -1,6 +1,6 @@
 {
 	"name": "ideus-html-framework",
-	"version": "2.33.0",
+	"version": "2.34.0",
 	"description": "Our HTML5 boilerplate",
 	"devDependencies": {
 		"@eslint/js": "10.0.1",
@@ -20,7 +20,7 @@
 		"grunt-terser": "2.0.0",
 		"load-grunt-config": "4.0.1",
 		"postcss": "8.5.34",
-		"sass": "1.108.2",
+		"sass": "1.109.0",
 		"sharp": "0.35.6",
 		"svgo": "4.1.0"
 	},

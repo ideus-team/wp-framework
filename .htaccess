@@ -68,6 +68,13 @@
 </ifModule>
 ## Security Headers ##
 
+## Deny direct access to theme PHP files ##
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule ^wp-content/themes/.+\.php(/|$) - [F,NC]
+</IfModule>
+## Deny direct access to theme PHP files ##
+
 # BEGIN WordPress
 # The directives (lines) between "BEGIN WordPress" and "END WordPress" are
 # dynamically generated, and should only be modified via WordPress filters.
