@@ -56,3 +56,13 @@ if ( isset( $_SERVER['HTTP_HOST'] ) ) {
  * Disable WordPress revisions.
  */
 define( 'WP_POST_REVISIONS', false );
+
+
+/**
+ * WP Mail SMTP.
+ *
+ * WPMS_ON - let the plugin read its WPMS_* constants.
+ * WPMS_DO_NOT_SEND - stop sending all emails.
+ */
+define( 'WPMS_ON', true );
+define( 'WPMS_DO_NOT_SEND', true );
