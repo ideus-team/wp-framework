@@ -1,3 +1,6 @@
+### 2.34.1
+* Update packages (Sass 2)
+
 ### 2.34.0
 * Deny direct access to theme PHP files:
 	* Return 403 for direct requests to PHP files in `wp-content/themes` via a rule in .htaccess
