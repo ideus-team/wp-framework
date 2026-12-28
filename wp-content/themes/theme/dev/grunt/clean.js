@@ -6,5 +6,6 @@ module.exports = {
 	main: [
 		'<%= destCSSDir %>',
 		'<%= destIMGDir %>',
+		'<%= destJS %>',
 	],
 };
