@@ -1,3 +1,18 @@
+### 2.35.0
+* Require Node.js 22.22.3+, 24.15+ or 26+ for the theme build (`engines` in package.json), as cssnano 10 needs it
+* Update packages:
+	* cssnano 10: rejects options in the old format, so update them if a project customized `dev/grunt/postcss.js`. Minified CSS now uses `:is()` in selectors
+	* Sass 2.3: compound selectors written without whitespace between them (e.g. `[class]a`) are now errors
+* Remove cssnano options that had no effect (`convertValues` and `zindex`)
+* Improve the Grunt build:
+	* Remove the built `scripts.js` in the `clean` task
+	* Remove the `console` stub for old browsers (`dev/src/js/plugins/console.js`)
+	* Make the `start` and `start-dev` npm scripts work outside Windows
+* Update MU plugins:
+	* Cyr to Lat Enhanced 3.7.5
+	* Disable Emojis 1.9.3: the `disable_emojis*()` functions are replaced with the `EmojiModule` class
+	* Disable Comments 1.2.0: the comments REST API is no longer disabled, as notes in the block editor (WordPress 6.9+) need it. The `Disable_Comments_MU` class is renamed to `Disable_WP_Comments`
+
 ### 2.34.1
 * Update packages (Sass 2)
 

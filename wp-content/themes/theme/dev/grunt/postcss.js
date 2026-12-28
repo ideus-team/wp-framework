@@ -7,10 +7,7 @@ module.exports = {
 		processors: [
 			require('autoprefixer')(), // add vendor prefixes
 
-			require('cssnano')({
-				convertValues: false,
-				zindex: false,
-			}), // minify the result
+			require('cssnano')(), // minify the result
 		],
 	},
 
