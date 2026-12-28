@@ -41,8 +41,8 @@
 		"not dead"
 	],
 	"scripts": {
-		"start-dev": "call grunt dev && call grunt concurrent:dev",
-		"start": "call grunt && call grunt concurrent:main"
+		"start-dev": "grunt dev && grunt concurrent:dev",
+		"start": "grunt && grunt concurrent:main"
 	},
 	"author": {
 		"name": "iDeus",
