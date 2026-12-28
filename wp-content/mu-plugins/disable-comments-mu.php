@@ -2,7 +2,7 @@
 /**
  * Plugin Name:        Disable Comments (Must Use version)
  * Description:        Disables all WordPress comment functionality on the entire network.
- * Version:            1.1.2 (changed)
+ * Version:            1.2.0 (original v1.1.2)
  * Plugin Changed URI: https://gist.github.com/doiftrue/ab931c1d866cb113b4ff318a5faeb3b3
  * Plugin URI:         https://github.com/WPDevelopers/disable-comments-mu
  * GitHub Plugin URI:  https://github.com/WPDevelopers/disable-comments-mu
@@ -11,13 +11,11 @@
  * License:            GPL2
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+defined( 'ABSPATH' ) || exit;
 
-new Disable_Comments_MU();
+new Disable_WP_Comments();
 
-class Disable_Comments_MU {
+class Disable_WP_Comments {
 
 	public function __construct() {
 		// these need to happen now
@@ -33,18 +31,20 @@ class Disable_Comments_MU {
 		add_action( 'wp_loaded', [ $this, 'setup_filters' ] );
 
 		add_action( 'enqueue_block_editor_assets', [ $this, 'filter_gutenberg_blocks' ] );
-		add_filter( 'rest_endpoints', [ $this, 'filter_rest_endpoints' ] );
 		add_filter( 'xmlrpc_methods', [ $this, 'disable_xmlrc_comments' ] );
-		add_filter( 'rest_pre_insert_comment', [ $this, 'disable_rest_API_comments' ], 10, 2 );
-		add_filter( 'comments_array', '__return_empty_array', 20, 2 );
+		add_filter( 'comments_array', '__return_empty_array', 20 );
+
+		// NOTE: REST API required for the new features in WP 6.9+ (Gutenberg) - notes in block editor.
+		//add_filter( 'rest_endpoints', [ $this, 'filter_rest_endpoints' ] );
+		//add_filter( 'rest_pre_insert_comment', [ $this, 'disable_rest_api_comments' ], 10, 2 );
 	}
 
 	public function setup_filters() {
 		$types = array_keys( get_post_types( [ 'public' => true ], 'objects' ) );
-		if( ! empty( $types ) ){
-			foreach( $types as $type ){
+		if ( ! empty( $types ) ) {
+			foreach ( $types as $type ) {
 				// we need to know what native support was for later
-				if( post_type_supports( $type, 'comments' ) ){
+				if ( post_type_supports( $type, 'comments' ) ) {
 					remove_post_type_support( $type, 'comments' );
 					remove_post_type_support( $type, 'trackbacks' );
 				}
@@ -52,26 +52,26 @@ class Disable_Comments_MU {
 		}
 
 		// Filters for the admin only
-		if( is_admin() ){
-			add_action( 'admin_menu', [ $this, 'filter_admin_menu' ], 9999 ); // do this as late as possible
+		if ( is_admin() ) {
+			add_action( 'admin_menu', [ $this, 'filter_admin_menu' ], 9999 );    // do this as late as possible
 			add_action( 'admin_print_styles-index.php', [ $this, 'admin_css' ] );
 			add_action( 'admin_print_styles-profile.php', [ $this, 'admin_css' ] );
 			add_action( 'wp_dashboard_setup', [ $this, 'filter_dashboard' ] );
 			add_filter( 'pre_option_default_pingback_flag', '__return_zero' );
-		}
+		} // phpcs:ignore
 		// Filters for front end only
 		else {
 			add_action( 'template_redirect', [ $this, 'check_comment_template' ] );
-			add_filter( 'comments_open', '__return_false', 20, 2 );
-			add_filter( 'pings_open', '__return_false', 20, 2 );
+			add_filter( 'comments_open', '__return_false', 20 );
+			add_filter( 'pings_open', '__return_false', 20 );
 
 			// remove comments links from feed
-			add_filter( 'post_comments_feed_link', '__return_false', 10, 1 );
-			add_filter( 'comments_link_feed', '__return_false', 10, 1 );
-			add_filter( 'comment_link', '__return_false', 10, 1 );
+			add_filter( 'post_comments_feed_link', '__return_false' );
+			add_filter( 'comments_link_feed', '__return_false' );
+			add_filter( 'comment_link', '__return_false' );
 
 			// remove comment count from feed
-			add_filter( 'get_comments_number', '__return_false', 10, 2 );
+			add_filter( 'get_comments_number', '__return_false' );
 
 			// Remove feed link from header
 			add_filter( 'feed_links_show_comments_feed', '__return_false' );
@@ -79,7 +79,7 @@ class Disable_Comments_MU {
 	}
 
 	public function check_comment_template() {
-		if( is_singular() ){
+		if ( is_singular() ) {
 			// Kill the comments' template. This will deal with themes that don't check comment stati properly!
 			add_filter( 'comments_template', '__return_empty_string', 20 );
 			// Remove comment-reply script for themes that include it indiscriminately
@@ -91,25 +91,26 @@ class Disable_Comments_MU {
 
 	public function filter_wp_headers( $headers ) {
 		unset( $headers['X-Pingback'] );
+
 		return $headers;
 	}
 
 	public function filter_query() {
-		if( is_comment_feed() ){
-			wp_die( __( 'Comments are closed.' ), '', [ 'response' => 403 ] );
+		if ( is_comment_feed() ) {
+			wp_die( esc_html__( 'Comments are closed.' ), '', [ 'response' => 403 ] );
 		}
 	}
 
 	public function filter_admin_bar() {
 		remove_action( 'admin_bar_menu', 'wp_admin_bar_comments_menu', 60 );
-		if( is_multisite() ){
+		if ( is_multisite() ) {
 			add_action( 'admin_bar_menu', [ $this, 'remove_network_comment_links' ], 500 );
 		}
 	}
 
 	public function remove_network_comment_links( $wp_admin_bar ) {
-		if( is_user_logged_in() ){
-			foreach( (array) $wp_admin_bar->user->blogs as $blog ){
+		if ( is_user_logged_in() ) {
+			foreach ( (array) $wp_admin_bar->user->blogs as $blog ) {
 				$wp_admin_bar->remove_menu( 'blog-' . $blog->userblog_id . '-c' );
 			}
 		}
@@ -118,8 +119,8 @@ class Disable_Comments_MU {
 	public function filter_admin_menu() {
 		global $pagenow;
 
-		if( in_array( $pagenow, [ 'comment.php', 'edit-comments.php', 'options-discussion.php' ] ) ){
-			wp_die( __( 'Comments are closed.' ), '', [ 'response' => 403 ] );
+		if ( in_array( $pagenow, [ 'comment.php', 'edit-comments.php', 'options-discussion.php' ], true ) ) {
+			wp_die( esc_html__( 'Comments are closed.' ), '', [ 'response' => 403 ] );
 		}
 
 		remove_menu_page( 'edit-comments.php' );
@@ -137,8 +138,8 @@ class Disable_Comments_MU {
 			#dashboard_right_now .comment-mod-count,
 			#latest-comments,
 			#welcome-panel .welcome-comments,
-			.user-comment-shortcuts-wrap {
-				display: none !important;
+			.user-comment-shortcuts-wrap{
+				display:none !important;
 			}
 		</style>
 		<?php
@@ -171,30 +172,30 @@ class Disable_Comments_MU {
 		<?php
 	}
 
-	/**
-	 * Remove the comments endpoint for the REST API
-	 */
-	public function filter_rest_endpoints( $endpoints ) {
-		if( isset( $endpoints['comments'] ) ){
-			unset( $endpoints['comments'] );
-		}
-		if( isset( $endpoints['/wp/v2/comments'] ) ){
-			unset( $endpoints['/wp/v2/comments'] );
-		}
-		if( isset( $endpoints['/wp/v2/comments/(?P<id>[\d]+)'] ) ){
-			unset( $endpoints['/wp/v2/comments/(?P<id>[\d]+)'] );
-		}
-
-		return $endpoints;
-	}
-
 	public function disable_xmlrc_comments( $methods ) {
 		unset( $methods['wp.newComment'] );
 
 		return $methods;
 	}
 
-	public function disable_rest_API_comments( $prepared_comment, $request ) {
+	/**
+	 * Remove the comments endpoint for the REST API
+	 */
+	public function filter_rest_endpoints( $endpoints ) {
+		if ( isset( $endpoints['comments'] ) ) {
+			unset( $endpoints['comments'] );
+		}
+		if ( isset( $endpoints['/wp/v2/comments'] ) ) {
+			unset( $endpoints['/wp/v2/comments'] );
+		}
+		if ( isset( $endpoints['/wp/v2/comments/(?P<id>[\d]+)'] ) ) {
+			unset( $endpoints['/wp/v2/comments/(?P<id>[\d]+)'] );
+		}
+
+		return $endpoints;
+	}
+
+	public function disable_rest_api_comments( $prepared_comment, $request ) {
 		return new WP_Error( 'rest_comment_disabled', 'Commenting is disabled.', [ 'status' => 403 ] );
 	}
 
